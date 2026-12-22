@@ -1,8 +1,11 @@
 import { useGLTF } from "@react-three/drei";
 
+import { DRACO_PATH } from "../assetPaths";
+
 export function Computer(props) {
   const { nodes, materials } = useGLTF(
-    "/models/computer-optimized-transformed.glb"
+    "/models/computer-optimized-transformed.glb",
+    DRACO_PATH
   );
 
   return (
@@ -25,6 +28,6 @@ export function Computer(props) {
   );
 }
 
-useGLTF.preload("/models/computer-optimized-transformed.glb");
+useGLTF.preload("/models/computer-optimized-transformed.glb", DRACO_PATH);
 
 export default Computer;

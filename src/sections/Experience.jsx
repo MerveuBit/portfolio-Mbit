@@ -106,7 +106,13 @@ const Experience = () => {
                 <div className="xl:w-2/6">
                   <GlowCard card={card}>
                     <div>
-                      <img src={card.imgPath} alt="exp-img" />
+                      <img
+                        src={card.imgPath}
+                        alt={`${card.company} logo`}
+                        className={card.imgClass}
+                        loading="lazy"
+                        decoding="async"
+                      />
                     </div>
                   </GlowCard>
                 </div>
@@ -118,12 +124,38 @@ const Experience = () => {
                     </div>
                     <div className="expText flex xl:gap-20 md:gap-10 gap-5 relative z-20">
                       <div className="timeline-logo">
-                        <img src={card.logoPath} alt="logo" />
+                        <img
+                          src={card.logoPath}
+                          alt=""
+                          className={`max-h-full object-contain ${card.logoClass ?? ""}`}
+                          loading="lazy"
+                          decoding="async"
+                        />
                       </div>
                       <div>
-                        <h1 className="font-semibold text-3xl">{card.title}</h1>
+                        <h3 className="font-semibold text-3xl">{card.title}</h3>
+                        <p className="mt-3 text-xl text-white">
+                          {card.companyUrl ? (
+                            <a
+                              href={card.companyUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="hover:underline"
+                            >
+                              {card.company}
+                            </a>
+                          ) : (
+                            card.company
+                          )}
+                          {card.employmentType && (
+                            <span className="text-white-50">
+                              &nbsp;·&nbsp;{card.employmentType}
+                            </span>
+                          )}
+                        </p>
                         <p className="my-5 text-white-50">
-                          🗓️&nbsp;{card.date}
+                          🗓️&nbsp;{card.date}&nbsp;&nbsp;·&nbsp;&nbsp;📍&nbsp;
+                          {card.location}
                         </p>
                         <p className="text-[#839CB5] italic">
                           Responsibilities
@@ -137,6 +169,16 @@ const Experience = () => {
                             )
                           )}
                         </ul>
+                        {card.technologies && (
+                          <>
+                            <p className="text-[#839CB5] italic mt-8">
+                              {card.technologiesLabel ?? "Technologies"}
+                            </p>
+                            <p className="mt-3 text-lg text-white-50">
+                              {card.technologies.join(" · ")}
+                            </p>
+                          </>
+                        )}
                       </div>
                     </div>
                   </div>

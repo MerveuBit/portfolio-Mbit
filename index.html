@@ -4,10 +4,93 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/images/numedev.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mbit &mdash; Portfolio</title>
+    <meta name="theme-color" content="#000000" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+
+    <!-- Font: preconnect + non-blocking stylesheet (was a render-blocking CSS @import) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wght@0,200..900;1,200..900&display=swap"
+    />
+    <!-- Start downloading the hero 3D scene in parallel with the JS bundle -->
+    <link rel="preload" href="/models/optimized-room.glb" as="fetch" type="model/gltf-binary" crossorigin="anonymous" />
+    <link rel="preload" href="/draco/draco_wasm_wrapper.js" as="fetch" crossorigin="anonymous" />
+    <link rel="preload" href="/draco/draco_decoder.wasm" as="fetch" type="application/wasm" crossorigin="anonymous" />
+
+    <title>Merveu Bit &mdash; Full-Stack Developer, Engineering Manager &amp; Founder of Numedev</title>
+    <meta
+      name="description"
+      content="Merveu Bitangimana (Merveu Bit) is a Full-Stack Developer, Engineering Manager at Palm Access, Full-Stack Engineer at Mirego Africa and Founder of Numedev, based in Bujumbura, Burundi. Building modern, scalable and user-friendly digital solutions."
+    />
+    <meta name="author" content="Merveu Bitangimana" />
+    <link rel="canonical" href="https://www.merveu.space/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.merveu.space/" />
+    <meta property="og:title" content="Merveu Bit — Full-Stack Developer, Engineering Manager & Founder of Numedev" />
+    <meta
+      property="og:description"
+      content="Full-Stack Developer and Engineering Manager based in Burundi, building modern, scalable and user-friendly digital products. Founder of Numedev."
+    />
+    <meta property="og:site_name" content="Merveu Bit — Portfolio" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content="https://www.merveu.space/images/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Merveu Bit — Full-Stack Developer, Engineering Manager & Founder of Numedev" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@MerveuBit" />
+    <meta name="twitter:image" content="https://www.merveu.space/images/og-image.jpg" />
+    <meta name="twitter:title" content="Merveu Bit — Full-Stack Developer, Engineering Manager & Founder of Numedev" />
+    <meta
+      name="twitter:description"
+      content="Full-Stack Developer and Engineering Manager based in Burundi, building modern, scalable and user-friendly digital products. Founder of Numedev."
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Merveu Bitangimana",
+        "alternateName": "Merveu Bit",
+        "url": "https://www.merveu.space/",
+        "jobTitle": "Full-Stack Developer & Engineering Manager",
+        "description": "Full-Stack Developer, Engineering Manager and Founder of Numedev, building modern, scalable and user-friendly digital solutions.",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Bujumbura",
+          "addressCountry": "BI"
+        },
+        "worksFor": [
+          { "@type": "Organization", "name": "Palm Access", "url": "https://palm-access.com/" },
+          { "@type": "Organization", "name": "Mirego Africa", "url": "https://mirego.bi/" }
+        ],
+        "founder": { "@type": "Organization", "name": "Numedev" },
+        "knowsAbout": [
+          "React.js", "Next.js", "TypeScript", "Node.js", "Express.js", "Laravel",
+          "Django", "FastAPI", "PostgreSQL", "MongoDB", "Supabase", "Flutter",
+          "React Native", "Figma", "Docker", "Software Architecture", "Engineering Management"
+        ],
+        "sameAs": [
+          "https://www.linkedin.com/in/merveu-bitangimana-6ab6a0342/",
+          "https://x.com/MerveuBit",
+          "https://www.instagram.com/merveubit/",
+          "https://www.facebook.com/merveu.bitangimana.9"
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <h1>Merveu Bit — Full-Stack Developer, Engineering Manager &amp; Founder of Numedev</h1>
+      <p>
+        Full-Stack Developer based in Bujumbura, Burundi. Engineering Manager at
+        Palm Access, Full-Stack Engineer at Mirego Africa and Founder of Numedev.
+        Please enable JavaScript to view the interactive portfolio.
+      </p>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

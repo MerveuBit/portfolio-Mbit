@@ -1,10 +1,16 @@
+import { lazy } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 
 import TitleHeader from "../components/TitleHeader";
-import TechIconCardExperience from "../components/models/tech_logos/TechIconCardExperience";
+import LazyMount from "../components/LazyMount";
 import { techStackIcons } from "../constants";
 // import { techStackImgs } from "../constants";
+
+// 3D icons are code-split and only mounted when the section nears the viewport
+const TechIconCardExperience = lazy(() =>
+  import("../components/models/tech_logos/TechIconCardExperience")
+);
 
 const TechStack = () => {
   // Animate the tech cards in the skills section
@@ -59,13 +65,20 @@ const TechStack = () => {
                 {/* The tech-icon-wrapper div contains the TechIconCardExperience component, 
                     which renders the 3D model of the tech stack icon. */}
                 <div className="tech-icon-wrapper">
-                  <TechIconCardExperience model={techStackIcon} />
+                  <LazyMount>
+                    <TechIconCardExperience model={techStackIcon} />
+                  </LazyMount>
                 </div>
                 {/* The padding-x and w-full classes are used to add horizontal padding to the 
                     text and make it take up the full width of the component. */}
                 <div className="padding-x w-full">
                   {/* The p tag contains the name of the tech stack icon. */}
                   <p>{techStackIcon.name}</p>
+                  {techStackIcon.skills && (
+                    <span className="block text-center text-sm 2xl:text-base text-white-50 opacity-80 leading-relaxed pb-5 xl:pb-0 xl:mt-2 xl:px-4">
+                      {techStackIcon.skills.join(" · ")}
+                    </span>
+                  )}
                 </div>
               </div>
             </div>

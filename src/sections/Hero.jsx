@@ -1,10 +1,15 @@
+import { lazy, Suspense } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 
 import AnimatedCounter from "../components/AnimatedCounter";
 import Button from "../components/Button";
 import { words } from "../constants";
-import HeroExperience from "../components/models/hero_models/HeroExperience";
+
+// The 3D room is code-split so the hero text renders before three.js loads
+const HeroExperience = lazy(() =>
+  import("../components/models/hero_models/HeroExperience")
+);
 
 const Hero = () => {/*Title Animation scroll animation and count by using Gsap*/
   useGSAP(() => {
@@ -50,9 +55,10 @@ const Hero = () => {/*Title Animation scroll animation and count by using Gsap*/
               <h1>that Deliver Results</h1>
             </div>
 
-            <p className="text-white-50 md:text-xl relative z-10 pointer-events-none">
-              Hi,I'm Merveu Bit,a developer based in Burundi with a passion of 
-              code.
+            <p className="text-white-50 md:text-xl relative z-10 pointer-events-none max-w-150">
+              Hi, I'm Merveu Bit, a Full-Stack Developer, Engineering Manager
+              and Founder of Numedev based in Burundi. I build modern, scalable,
+              and user-friendly digital solutions.
             </p>
 
             <Button
@@ -66,7 +72,9 @@ const Hero = () => {/*Title Animation scroll animation and count by using Gsap*/
         {/* RIGHT: 3D Model or Visual */}
         <figure>
           <div className="hero-3d-layout">
-            <HeroExperience />
+            <Suspense fallback={null}>
+              <HeroExperience />
+            </Suspense>
           </div>
         </figure>
       </div>
